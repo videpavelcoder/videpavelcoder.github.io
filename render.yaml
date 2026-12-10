@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: videpavelcoder-hairpolotsk-miniapp
+    runtime: python
+    rootDir: backend
+    region: frankfurt
+    plan: 0.5c-512mb
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /api/health
+    disk:
+      name: salon-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: DATABASE_PATH
+        value: /var/data/salon.db
+      - key: BOT_TIMEZONE
+        value: Europe/Minsk
+      - key: MINIAPP_ALLOWED_ORIGINS
+        value: https://videpavelcoder.github.io
+

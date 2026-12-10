@@ -2,6 +2,7 @@
   "use strict";
 
   const tg = window.Telegram?.WebApp;
+  const apiBaseUrl = String(window.MINIAPP_API_BASE_URL || "").replace(/\/+$/, "");
   const appRoot = document.getElementById("app");
   const navRoot = document.getElementById("navigation");
   const toastRoot = document.getElementById("toast");
@@ -50,7 +51,7 @@
     const headers = new Headers(options.headers || {});
     headers.set("Authorization", `tma ${tg.initData}`);
     if (options.body && !(options.body instanceof FormData)) headers.set("Content-Type", "application/json");
-    const response = await fetch(path, { ...options, headers });
+    const response = await fetch(`${apiBaseUrl}${path}`, { ...options, headers });
     const contentType = response.headers.get("content-type") || "";
     const payload = contentType.includes("application/json") ? await response.json() : {};
     if (!response.ok) throw new Error(payload.error || `Ошибка запроса (${response.status})`);

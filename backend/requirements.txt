@@ -1,0 +1,6 @@
+aiogram
+aiohttp
+tzdata
+python-dotenv
+
+
